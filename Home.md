@@ -18,4 +18,6 @@ El sistema verifica que los datos se encuentren en los dos ficheros del censo y 
 
 En el siguiente paso, tras verificar que el código recibido en el teléfono, coincide con el introducido, pasamos a la página de votación. 
 
-![](https://github.com/jmpinillosrubio/participa/raw/main/03Votacion.PNG)
+![](https://github.com/jmpinillosrubio/participa/raw/main/03Votación.PNG)
+
+
