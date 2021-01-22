@@ -10,3 +10,7 @@ De esta forma, la aplicación ya se encuentra configurada para su funcionamiento
 
 El proceso de votación se realiza de la siguiente manera, 
 
+Al acceder a la página se solicita el DNI (sin letra) y el teléfono móvil que se utilizará para la verificación. En este punto hay que recordar que estos datos deben figurar en el censo (dni.txt y telefonos.txt).
+
+![](https://github.com/jmpinillosrubio/participa/raw/main/01Acceso.PNG)
+
