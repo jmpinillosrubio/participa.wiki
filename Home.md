@@ -23,4 +23,17 @@ En el siguiente paso, tras verificar que el código recibido en el teléfono, co
 
 ![](https://github.com/jmpinillosrubio/participa/raw/main/03Votación.PNG)
 
+Una vez realizada la votación, esta finaliza indicando a la persona que acaba de votar el número con el que queda registrada su votación. 
+
+![](https://github.com/jmpinillosrubio/participa/raw/main/04Fin.PNG)
+
+# Sistema de seguridad del proceso
+Tanto al intentar acceder como en el momento en el que la votación se graba, el sistema verifica diferentes aspectos, que el DNI se encuentra en el censo, que el teléfono se encuentra en el censo, que el Hash del DNI no está registrado como votación ya realizada previamente, y el código enviado al teléfono móvil.
+
+De esta forma, se pretende garantizar por un lado que no existen votos repetidos de la misma persona, que solo pueden votar las personas que estén en el censo y que se realiza la verificación a través del teléfono móvil. 
+
+## Almacenamiento de los votos realizados
+Para poder garantizar el anonimato de los votos, se utiliza un procedimiento relativamente sencillo pero que resulta completamente eficaz. Cuando se profuce la votación, de foma simultanea al almacenamiento del voto emitido, el sistema calcula el Hash MD5 del DNI, convirtiendo este en un código de 32 caracteres hexadecimales que se almacena en un fichero para posteriormente verificar el voto. Este código al proceder de una función Hash no es reversible, es decir, no se puede obtener el DNI tomando como base este código pero sí se puede obtener este código nuevamente tomando el DNI como base, para poder verificar sí se ha votado previamente. Esta verificación se realiza convirtiendo el DNI introducido en el primer paso en en este formato y realizando la busqueda para comprobar si ha votado previamente. Como medida de seguridad adicional, cada vez que se registra una nueva votación, el fichero que contiene los Hash se "barajea"de forma que el orden en el que se almacenan los Hash no coincide en ningún caso con el orden de los votos recibidos. De esta forma no existe una correlación entre el Hash de los DNIs almacenados y los votos emitidos, resultando imposible asociar el Hash del DNI a un voto determinado, pero sí permite comprobar si ya ha votado. 
+
+
 
